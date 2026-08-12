@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameHub - Cafe Management</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">G</div>
+      <h1>Game<span>Hub</span></h1>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-label">Overview</div>
+      <div class="nav-item active" data-view="dashboard"><span class="ico">&#9638;</span> Dashboard</div>
+      <div class="nav-label">Management</div>
+      <div class="nav-item" data-view="customers"><span class="ico">&#9673;</span> Customers</div>
+      <div class="nav-item" data-view="stations"><span class="ico">&#9635;</span> Gaming Stations</div>
+      <div class="nav-item" data-view="bookings"><span class="ico">&#9719;</span> Bookings</div>
+      <div class="nav-item" data-view="sessions"><span class="ico">&#9654;</span> Sessions</div>
+      <div class="nav-item" data-view="payments"><span class="ico">Rs</span> Payments</div>
+    </nav>
+  </aside>
+  <div class="overlay-bg" id="overlayBg"></div>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="hamburger" id="hamburger">&#9776;</button>
+        <h2 id="pageTitle">Dashboard</h2>
+      </div>
+      <div class="right">
+        <input class="search" placeholder="Search...">
+        <div class="admin-login">
+          <button class="avatar" id="adminToggle" aria-label="Open admin login" aria-expanded="false">&#128100;</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="dashboard">
+        <div class="stats">
+          <div class="stat"><div class="glow"></div><div class="label">Active Sessions</div><div class="value">14</div><div class="delta">&#9650; 3 since last hour</div></div>
+          <div class="stat"><div class="glow"></div><div class="label">Today's Revenue</div><div class="value">NRS 1,284</div><div class="delta">&#9650; 12% vs yesterday</div></div>
+          <div class="stat"><div class="glow"></div><div class="label">Free Stations</div><div class="value">6 / 24</div><div class="delta down">&#9660; busy peak hours</div></div>
+          <div class="stat"><div class="glow"></div><div class="label">Total Customers</div><div class="value">1,932</div><div class="delta">&#9650; 28 new this week</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Recent Payments</h3></div>
+          <div id="recentPays"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Live Station Status</h3><span class="badge green">Auto-refresh</span></div>
+          <div class="stations-grid" id="dashStations"></div>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section class="view" id="customers">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Customers</h3>
+            <button class="btn btn-primary" onclick="openModal('customer')">+ Add Customer</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Membership</th><th>Balance</th><th></th></tr></thead>
+              <tbody id="customerTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATIONS -->
+      <section class="view" id="stations">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Gaming Stations</h3>
+            <button class="btn btn-primary" onclick="openModal('station')">+ Add Station</button>
+          </div>
+          <div class="stations-grid" id="stationGrid"></div>
+        </div>
+      </section>
+
+      <!-- BOOKINGS -->
+      <section class="view" id="bookings">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Bookings</h3>
+            <button class="btn btn-primary" onclick="openModal('booking')">+ New Booking</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Customer</th><th>Station</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr></thead>
+              <tbody id="bookingTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SESSIONS -->
+      <section class="view" id="sessions">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Active & Recent Sessions</h3>
+            <button class="btn btn-primary" onclick="openModal('session')">+ Start Session</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Customer</th><th>Station</th><th>Start</th><th>Duration</th><th>Cost</th><th>Status</th><th></th></tr></thead>
+              <tbody id="sessionTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAYMENTS -->
+      <section class="view" id="payments">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Payments</h3>
+            <button class="btn btn-primary" onclick="openModal('payment')">+ Record Payment</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th><th>Method</th><th>Status</th><th></th></tr></thead>
+              <tbody id="paymentTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- Admin Login -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-panel" id="loginPanel">
+    <div class="login-head">
+      <h3>Admin Login</h3>
+      <button class="close-x" id="loginClose">&times;</button>
+    </div>
+    <div class="field">
+      <label for="adminEmail">Gmail</label>
+      <input id="adminEmail" type="email" placeholder="admin@gmail.com">
+    </div>
+    <div class="field">
+      <label for="adminPassword">Password</label>
+      <div class="password-wrap">
+        <input id="adminPassword" type="password" placeholder="Enter password">
+        <button type="button" class="password-toggle" id="passwordToggle">Show</button>
+      </div>
+    </div>
+    <button class="btn btn-primary login-btn">Login</button>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Add Item</h3>
+      <button class="close-x" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
